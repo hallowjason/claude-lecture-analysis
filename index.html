@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 演講完整解析 — 臺灣人工智慧學院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════ */
+:root {
+  --bg:          oklch(12% 0.022 248);
+  --surface-1:   oklch(17% 0.026 248);
+  --surface-2:   oklch(22% 0.030 248);
+  --surface-3:   oklch(27% 0.032 248);
+  --border:      oklch(32% 0.038 248);
+  --border-soft: oklch(28% 0.03 248);
+
+  --red:         oklch(59% 0.22 22);
+  --red-light:   oklch(74% 0.18 22);
+  --red-dim:     oklch(42% 0.15 22);
+  --teal:        oklch(71% 0.14 192);
+  --teal-dim:    oklch(48% 0.10 192);
+  --gold:        oklch(77% 0.14 82);
+  --gold-dim:    oklch(52% 0.10 82);
+  --purple:      oklch(66% 0.18 285);
+  --purple-light:oklch(76% 0.15 285);
+
+  --text:        oklch(94% 0.010 248);
+  --text-sub:    oklch(72% 0.038 248);
+  --text-dim:    oklch(50% 0.028 248);
+
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --r-xs: 4px;  --r-sm: 7px;
+  --r-md: 12px; --r-lg: 18px; --r-xl: 26px;
+}
+
+/* ═══════════════════════════════
+   RESET + BASE
+═══════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Syne', sans-serif;
+  text-wrap: balance;
+  line-height: 1.2;
+}
+
+a { color: inherit; text-decoration: none; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 3px; }
+
+/* ═══════════════════════════════
+   HEADER
+═══════════════════════════════ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: oklch(12% 0.022 248 / 0.88);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 0;
+  margin-right: 32px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px oklch(59% 0.22 22 / 0.4);
+}
+
+.brand-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+}
+
+.tab-nav {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  appearance: none;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.855rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  padding: 0 20px;
+  white-space: nowrap;
+  position: relative;
+  transition: color 180ms ease;
+  letter-spacing: 0.01em;
+}
+
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: calc(100% - 16px);
+  height: 2px;
+  background: var(--red);
+  border-radius: 2px 2px 0 0;
+  transition: transform 240ms var(--ease-out);
+  transform-origin: center bottom;
+}
+
+.tab-btn:hover { color: var(--text-sub); }
+.tab-btn.is-active { color: var(--text); }
+.tab-btn.is-active::after { transform: translateX(-50%) scaleX(1); }
+
+/* ═══════════════════════════════
+   LAYOUT SHELL
+═══════════════════════════════ */
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.tab-panel {
+  display: none;
+  padding-top: 52px;
+  padding-bottom: 96px;
+  animation: panelIn 300ms var(--ease-out) both;
+}
+.tab-panel.is-active { display: block; }
+
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════
+   SECTION LABELS
+═══════════════════════════════ */
+.eyebrow {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 6px;
+}
+
+.section-h {
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.section-lead {
+  font-size: 0.95rem;
+  color: var(--text-sub);
+  max-width: 540px;
+  line-height: 1.6;
+  margin-bottom: 36px;
+}
+
+/* ═══════════════════════════════
+   HERO CARD
+═══════════════════════════════ */
+.hero-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xl);
+  padding: 48px 52px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 40% 60% at 90% 0%, oklch(59% 0.22 22 / 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 10% 100%, oklch(71% 0.14 192 / 0.07) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 22px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.pill-red    { background: oklch(59% 0.22 22 / 0.14); color: var(--red-light);    border: 1px solid oklch(59% 0.22 22 / 0.28); }
+.pill-teal   { background: oklch(71% 0.14 192 / 0.12); color: var(--teal);        border: 1px solid oklch(71% 0.14 192 / 0.24); }
+.pill-gold   { background: oklch(77% 0.14 82 / 0.12);  color: var(--gold);        border: 1px solid oklch(77% 0.14 82 / 0.24); }
+.pill-dim    { background: var(--surface-2);             color: var(--text-dim);   border: 1px solid var(--border-soft); }
+
+.hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.hero-title em { color: var(--red); font-style: normal; }
+
+.hero-desc {
+  font-size: 1rem;
+  color: var(--text-sub);
+  max-width: 600px;
+  margin-bottom: 32px;
+  line-height: 1.65;
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.hero-meta-item { display: flex; flex-direction: column; gap: 3px; }
+
+.meta-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.meta-value {
+  font-size: 0.875rem;
+  color: var(--text-sub);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════
+   STATS GRID
+═══════════════════════════════ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 960px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 580px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.stat-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 18px 16px 16px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms var(--ease-out), box-shadow 220ms ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px oklch(0% 0 0 / 0.3);
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--s-color);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+
+.s-red    { --s-color: var(--red); }
+.s-teal   { --s-color: var(--teal); }
+.s-gold   { --s-color: var(--gold); }
+.s-purple { --s-color: var(--purple); }
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.stat-unit {
+  font-size: 0.55em;
+  color: var(--s-color);
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.755rem;
+  color: var(--text-sub);
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+
+.stat-note {
+  font-size: 0.655rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+/* ═══════════════════════════════
+   DUAL-COLUMN CARD ROW
+═══════════════════════════════ */
+.dual-row {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  margin-bottom: 40px;
+  align-items: start;
+}
+
+@media (max-width: 740px) { .dual-row { grid-template-columns: 1fr; } }
+
+.inset-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 24px;
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+/* Donut */
+.donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.735rem;
+  color: var(--text-sub);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Speakers */
+.speaker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.speaker-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  border: 1px solid oklch(32% 0.038 248 / 0.45);
+  transition: background 150ms ease;
+}
+.speaker-row:hover { background: var(--surface-3); }
+
+.speaker-av {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.speaker-name {
+  font-size: 0.845rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+.speaker-role {
+  font-size: 0.695rem;
+  color: var(--text-dim);
+  line-height: 1.35;
+  margin-top: 1px;
+}
+
+/* ═══════════════════════════════
+   THEME GRID (overview)
+═══════════════════════════════ */
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.theme-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  transition: border-color 200ms ease, transform 200ms var(--ease-out);
+}
+.theme-card:hover {
+  border-color: oklch(38% 0.04 248);
+  transform: translateY(-2px);
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.chip-tech   { background: oklch(71% 0.14 192 / 0.13); color: var(--teal);   border: 1px solid oklch(71% 0.14 192 / 0.28); }
+.chip-career { background: oklch(77% 0.14 82 / 0.13);  color: var(--gold);   border: 1px solid oklch(77% 0.14 82 / 0.28); }
+.chip-geo    { background: oklch(66% 0.18 285 / 0.12); color: var(--purple-light); border: 1px solid oklch(66% 0.18 285 / 0.26); }
+.chip-safety { background: oklch(59% 0.22 22 / 0.12);  color: var(--red-light);    border: 1px solid oklch(59% 0.22 22 / 0.26); }
+
+.theme-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.theme-desc {
+  font-size: 0.80rem;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════
+   TIMELINE TAB
+═══════════════════════════════ */
+.timeline {
+  position: relative;
+  padding-left: 36px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 24px;
+  bottom: 24px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    oklch(59% 0.22 22 / 0.5),
+    oklch(71% 0.14 192 / 0.4),
+    oklch(77% 0.14 82 / 0.4),
+    oklch(66% 0.18 285 / 0.3),
+    oklch(50% 0.03 248 / 0.2)
+  );
+}
+
+.tl-item {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.tl-dot {
+  position: absolute;
+  left: -29px;
+  top: 20px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--d-color, var(--red));
+  border: 2.5px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--d-color, var(--red));
+  transition: transform 200ms ease;
+}
+
+.tl-item:hover .tl-dot { transform: scale(1.25); }
+
+.tl-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 22px 24px;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+.tl-card:hover { background: var(--surface-2); border-color: var(--border); }
+
+.tl-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tl-seg-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: var(--n-bg);
+  color: var(--n-color);
+  white-space: nowrap;
+}
+
+.tl-type {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  padding: 3px 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.tl-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.tl-summary {
+  font-size: 0.84rem;
+  color: var(--text-sub);
+  line-height: 1.62;
+  margin-bottom: 12px;
+}
+
+.tl-quote {
+  border-left: 2px solid var(--d-color, var(--red));
+  padding: 7px 14px;
+  background: oklch(17% 0.026 248 / 0.5);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+}
+
+.tl-quote-text {
+  font-size: 0.80rem;
+  color: var(--text-sub);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* ═══════════════════════════════
+   LEARNING TAB
+═══════════════════════════════ */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filter-pill {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-sub);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.80rem;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.filter-pill:hover { color: var(--text); border-color: var(--border); }
+
+.filter-pill.is-active[data-f="all"]    { background: var(--red);    color: white; border-color: var(--red);    }
+.filter-pill.is-active[data-f="tech"]   { background: var(--teal);   color: white; border-color: var(--teal);   }
+.filter-pill.is-active[data-f="career"] { background: var(--gold);   color: white; border-color: var(--gold);   }
+.filter-pill.is-active[data-f="geo"]    { background: var(--purple); color: white; border-color: var(--purple); }
+
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 15px;
+}
+
+.learn-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  transition: border-color 200ms ease, transform 220ms var(--ease-out), opacity 200ms ease;
+}
+
+.learn-card:hover {
+  border-color: var(--border);
+  transform: translateY(-2px);
+}
+
+.learn-card.is-hidden {
+  display: none;
+}
+
+.learn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+
+.learn-priority {
+  font-size: 0.64rem;
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  border: 1px solid var(--border-soft);
+  white-space: nowrap;
+}
+
+.learn-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.90rem;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.learn-body {
+  font-size: 0.81rem;
+  color: var(--text-sub);
+  line-height: 1.62;
+}
+
+.learn-tip {
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-radius: var(--r-sm);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════
+   QUOTES TAB
+═══════════════════════════════ */
+.quotes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.quote-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xl);
+  padding: 36px 42px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms var(--ease-out), border-color 200ms ease;
+}
+
+.quote-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border);
+}
+
+.quote-card::before {
+  content: '\201C';
+  position: absolute;
+  top: -14px;
+  left: 26px;
+  font-family: 'Syne', sans-serif;
+  font-size: 130px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--q-accent, var(--red));
+  opacity: 0.09;
+  pointer-events: none;
+  user-select: none;
+}
+
+.q-teal   { --q-accent: var(--teal); }
+.q-gold   { --q-accent: var(--gold); }
+.q-purple { --q-accent: var(--purple); }
+
+.q-lang-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+.q-text {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.48rem);
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.42;
+  margin-bottom: 10px;
+}
+
+.q-translation {
+  font-size: 0.875rem;
+  color: var(--text-sub);
+  line-height: 1.6;
+  margin-bottom: 22px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--q-accent, var(--red));
+  background: oklch(17% 0.026 248 / 0.5);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-style: italic;
+}
+
+.q-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.q-speaker-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.q-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 0.76rem;
+  color: white;
+  flex-shrink: 0;
+}
+
+.q-name {
+  font-size: 0.845rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+}
+.q-role {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  margin-top: 1px;
+}
+
+.q-tag {
+  font-size: 0.68rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  border: 1px solid var(--border-soft);
+}
+
+/* study box */
+.study-box {
+  background: var(--surface-1);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xl);
+  padding: 32px;
+}
+
+.study-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 620px) { .study-grid { grid-template-columns: 1fr; } }
+
+.study-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  padding: 15px 16px;
+}
+
+.study-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.study-text {
+  font-size: 0.81rem;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════
+   SPACING UTILS
+═══════════════════════════════ */
+.mt-4  { margin-top: 4px; }
+.mt-8  { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mt-40 { margin-top: 40px; }
+.mb-4  { margin-bottom: 4px; }
+.mb-8  { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.mb-32 { margin-bottom: 32px; }
+.mb-48 { margin-bottom: 48px; }
+
+/* ═══════════════════════════════
+   RESPONSIVE
+═══════════════════════════════ */
+@media (max-width: 680px) {
+  .hero-card { padding: 28px 24px; }
+  .quote-card { padding: 28px 24px; }
+  .tab-btn { padding: 0 14px; font-size: 0.8rem; }
+  .page { padding: 0 16px; }
+  .header-inner { padding: 0 16px; }
+  .hero-meta-row { gap: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════ HEADER ════════════════════════ -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-mark">C</div>
+      <div>
+        <div class="brand-label">Claude 演講解析</div>
+        <div class="brand-sub">臺灣人工智慧學院 Developer Day</div>
+      </div>
+    </div>
+    <nav class="tab-nav">
+      <button class="tab-btn is-active" data-tab="overview">總覽</button>
+      <button class="tab-btn" data-tab="timeline">演講脈絡</button>
+      <button class="tab-btn" data-tab="learning">重點學習</button>
+      <button class="tab-btn" data-tab="quotes">金句精選</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ════════════════════════ CONTENT ════════════════════════ -->
+<main class="page">
+
+<!-- ══════ TAB 1：總覽 ══════ -->
+<section class="tab-panel is-active" id="panel-overview">
+
+  <!-- Hero -->
+  <div class="hero-card mb-24">
+    <div class="hero-pills">
+      <span class="pill pill-red">🔴 Anthropic × 台灣人工智慧學院</span>
+      <span class="pill pill-teal">Developer Day</span>
+      <span class="pill pill-gold">主題演講 + Demo + Panel</span>
+    </div>
+    <h1 class="hero-title">在 <em>AI 前沿</em> 建構未來<br>從台灣出發</h1>
+    <p class="hero-desc">Anthropic 共同創辦人 Ben Mann 親赴台灣，一場橫跨 AI 技術、安全哲學與地緣政治的深度對話。兩位台灣開發者用實際成果證明：AI 正在重新定義什麼叫做「一個人的生產力」。</p>
+    <div class="hero-meta-row">
+      <div class="hero-meta-item">
+        <span class="meta-label">主講人</span>
+        <span class="meta-value">Ben Mann · Anthropic 共同創辦人</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="meta-label">主題</span>
+        <span class="meta-value">AI 安全 · MCP 架構 · 軟體奇點 · 資安威脅</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="meta-label">形式</span>
+        <span class="meta-value">主題演講 + 爐邊對話 + 開發者 Demo + Panel</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="meta-label">語言</span>
+        <span class="meta-value">主要英文，Demo 穿插中文</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="eyebrow">關鍵數字一覽</div>
+  <h2 class="section-h">五個你必須記住的數字</h2>
+  <p class="section-lead">每一個數字都不是隨便說說，是對未來的明確宣告。</p>
+
+  <div class="stats-grid" id="stats-target">
+
+    <div class="stat-card s-red">
+      <div class="stat-num">
+        <span class="counter" data-to="90">0</span><span class="stat-unit">%</span>
+      </div>
+      <div class="stat-label">台灣生產的全球 AI 伺服器佔比</div>
+      <div class="stat-note">沒有台灣的硬體，Claude 不會存在</div>
+    </div>
+
+    <div class="stat-card s-teal">
+      <div class="stat-num">
+        <span class="counter" data-to="50">0</span><span class="stat-unit">%</span>
+      </div>
+      <div class="stat-label">2 年內出現「軟體奇點」的機率</div>
+      <div class="stat-note">Ben Mann 的大膽預測</div>
+    </div>
+
+    <div class="stat-card s-gold">
+      <div class="stat-num">
+        <span class="counter" data-to="30">0</span><span class="stat-unit">萬行</span>
+      </div>
+      <div class="stat-label">ezBundle 活動管理平台程式碼行數</div>
+      <div class="stat-note">高見龍一人，業餘時間，數個月</div>
+    </div>
+
+    <div class="stat-card s-teal">
+      <div class="stat-num">
+        <span class="counter" data-to="10">0</span><span class="stat-unit">天</span>
+      </div>
+      <div class="stat-label">Twinkle Hub MCP 平台開發時間</div>
+      <div class="stat-note">黃亮勳一人獨立完成</div>
+    </div>
+
+    <div class="stat-card s-red">
+      <div class="stat-num">
+        <span class="counter" data-to="5">0</span><span class="stat-unit">萬筆</span>
+      </div>
+      <div class="stat-label">整合台灣政府開放資料集數量</div>
+      <div class="stat-note">Twinkle Hub 的在地化護城河</div>
+    </div>
+
+  </div>
+
+  <!-- Donut + Speakers -->
+  <div class="dual-row">
+
+    <div class="inset-card">
+      <div class="card-title">台灣 AI 伺服器全球市占</div>
+      <div class="donut-wrap">
+        <svg width="164" height="164" viewBox="0 0 164 164" style="overflow:visible;">
+          <circle cx="82" cy="82" r="62"
+            fill="none"
+            stroke="oklch(22% 0.03 248)"
+            stroke-width="19"/>
+          <circle id="donut-arc" cx="82" cy="82" r="62"
+            fill="none"
+            stroke="oklch(59% 0.22 22)"
+            stroke-width="19"
+            stroke-dasharray="0 389.56"
+            stroke-dashoffset="97.39"
+            stroke-linecap="round"
+            style="transition: stroke-dasharray 1.3s cubic-bezier(0.23,1,0.32,1);"/>
+          <text x="82" y="76"
+            text-anchor="middle"
+            font-family="Syne, sans-serif"
+            font-weight="800"
+            font-size="28"
+            fill="oklch(94% 0.01 248)">90%</text>
+          <text x="82" y="96"
+            text-anchor="middle"
+            font-family="DM Sans, sans-serif"
+            font-size="10.5"
+            fill="oklch(65% 0.04 248)">全球佔比</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="legend-row">
+            <div class="legend-dot" style="background:oklch(59% 0.22 22)"></div>
+            <span>台灣生產 (90%)</span>
+          </div>
+          <div class="legend-row">
+            <div class="legend-dot" style="background:oklch(32% 0.04 248)"></div>
+            <span>其他地區 (10%)</span>
+          </div>
+          <p style="font-size:0.68rem; color:var(--text-dim); margin-top:8px; line-height:1.5;">AI 伺服器與關鍵半導體。Anthropic、OpenAI、Google 均依賴此供應鏈。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="inset-card">
+      <div class="card-title">與談人陣容</div>
+      <div class="speaker-list">
+        <div class="speaker-row">
+          <div class="speaker-av" style="background:oklch(59% 0.22 22);">BM</div>
+          <div>
+            <div class="speaker-name">Ben Mann</div>
+            <div class="speaker-role">Anthropic 共同創辦人 · GPT-3 架構師 · 主題演講</div>
+          </div>
+        </div>
+        <div class="speaker-row">
+          <div class="speaker-av" style="background:oklch(71% 0.14 192);">IH</div>
+          <div>
+            <div class="speaker-name">Isabel Hou（副部長）</div>
+            <div class="speaker-role">數位部副部長 · 爐邊對話 + Panel 與談人</div>
+          </div>
+        </div>
+        <div class="speaker-row">
+          <div class="speaker-av" style="background:oklch(66% 0.18 285);">Tur</div>
+          <div>
+            <div class="speaker-name">Tur</div>
+            <div class="speaker-role">Anthropic 國家安全政策主管 · Panel 與談人</div>
+          </div>
+        </div>
+        <div class="speaker-row">
+          <div class="speaker-av" style="background:oklch(77% 0.14 82);">高</div>
+          <div>
+            <div class="speaker-name">高見龍</div>
+            <div class="speaker-role">五倍學院負責人 · ezBundle 活動管理平台作者 · Demo</div>
+          </div>
+        </div>
+        <div class="speaker-row">
+          <div class="speaker-av" style="background:oklch(73% 0.17 155);">黃</div>
+          <div>
+            <div class="speaker-name">黃亮勳</div>
+            <div class="speaker-role">Twinkle AI 創辦人 · MCP 平台 Twinkle Hub · Demo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 7 themes -->
+  <div class="eyebrow">七大主題</div>
+  <h2 class="section-h">演講涵蓋的核心議題</h2>
+  <p class="section-lead">從技術架構到地緣政治，這場演講跨越了驚人的廣度。</p>
+
+  <div class="theme-grid">
+    <div class="theme-card">
+      <div class="cat-chip chip-tech">技術</div>
+      <div class="theme-name">MCP 取代 Fine-tune</div>
+      <div class="theme-desc">企業導入 AI 的正確姿勢：用 MCP 接工具、換模型不重寫。敏感資料不離開企業系統。</div>
+    </div>
+    <div class="theme-card">
+      <div class="cat-chip chip-tech">技術</div>
+      <div class="theme-name">Agentic AI 的崛起</div>
+      <div class="theme-desc">AI 已能跨系統執行多步驟任務，不只回答問題。這要求全新的安全測試範式。</div>
+    </div>
+    <div class="theme-card">
+      <div class="cat-chip chip-career">職涯</div>
+      <div class="theme-name">軟體奇點即將到來</div>
+      <div class="theme-desc">2 年內 50% 機率 AI 達到超人類軟體工程能力。知識工作者的位移是 when, not if。</div>
+    </div>
+    <div class="theme-card">
+      <div class="cat-chip chip-career">職涯</div>
+      <div class="theme-name">開發者生產力革命</div>
+      <div class="theme-desc">一人 + Claude = 資深工程師。30 萬行程式碼、10 天完成 MCP 平台，這是現實可複製的結果。</div>
+    </div>
+    <div class="theme-card">
+      <div class="cat-chip chip-geo">地緣</div>
+      <div class="theme-name">台灣的不可替代性</div>
+      <div class="theme-desc">全球 90% AI 伺服器在台灣。台灣是全球 AI 的硬體骨幹，地緣地位無可替代。</div>
+    </div>
+    <div class="theme-card">
+      <div class="cat-chip chip-geo">地緣</div>
+      <div class="theme-name">AI 資安新戰場</div>
+      <div class="theme-desc">「一人加工具就是一支軍隊」。AI 讓自主協調的網路攻擊成真，防禦必須同步進化。</div>
+    </div>
+    <div class="theme-card">
+      <div class="cat-chip chip-safety">安全</div>
+      <div class="theme-name">AI 安全的極限測試</div>
+      <div class="theme-desc">Anthropic 曾因預部署測試發現 2.5x 生物武器加速能力，實際延後發布。安全不是口號。</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════ TAB 2：演講脈絡 ══════ -->
+<section class="tab-panel" id="panel-timeline">
+
+  <div class="eyebrow">完整流程</div>
+  <h2 class="section-h">演講九大段落</h2>
+  <p class="section-lead">從開場到頒獎典禮，按時間順序逐段整理（音訊無精確時間戳，以段落順序呈現）。</p>
+
+  <div class="timeline">
+
+    <!-- S1 -->
+    <div class="tl-item">
+      <div class="tl-dot" style="--d-color:var(--red)"></div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-seg-num" style="--n-bg:oklch(59% 0.22 22 / 0.13); --n-color:var(--red-light);">SEGMENT 01</span>
+          <span class="tl-type">主題演講開場</span>
+        </div>
+        <div class="tl-title">開場致詞 — 台灣是 Anthropic 的根基</div>
+        <div class="tl-summary">Ben Mann 以中文向觀眾問好，隨即點明台灣半導體與伺服器供應鏈對 Anthropic 的根本重要性。他明言：沒有台灣的硬體，Claude 根本無法訓練存在，雙方合作不可或缺。</div>
+        <div class="tl-quote" style="--d-color:var(--red)">
+          <div class="tl-quote-text">「大家好我是 Ben Mann，Anthropic 的共同創辦人…」— 以中文開場，強調台灣的不可或缺性</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="tl-item">
+      <div class="tl-dot" style="--d-color:var(--teal)"></div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-seg-num" style="--n-bg:oklch(71% 0.14 192 / 0.13); --n-color:var(--teal);">SEGMENT 02</span>
+          <span class="tl-type">爐邊對話</span>
+        </div>
+        <div class="tl-title">MCP 架構 — 企業導入 AI 的正確方式</div>
+        <div class="tl-summary">與數位部副部長 Isabel Hou 對談。被問到企業如何處理敏感數據時，Mann 強力建議：不要 fine-tune 模型，改用 MCP。這樣新模型出現後，已開發的技能立刻可以移植，不受廠商綁定，且資料不離開企業系統。</div>
+        <div class="tl-quote" style="--d-color:var(--teal)">
+          <div class="tl-quote-text">"Instead you can just hook up the MCPs and the skills that you've already developed to the next model as soon as it comes out."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="tl-item">
+      <div class="tl-dot" style="--d-color:var(--red)"></div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-seg-num" style="--n-bg:oklch(59% 0.22 22 / 0.13); --n-color:var(--red-light);">SEGMENT 03</span>
+          <span class="tl-type">爐邊對話</span>
+        </div>
+        <div class="tl-title">AI 安全 — 2.5x 生物提升與延後發布決定</div>
+        <div class="tl-summary">Mann 揭露 Anthropic 內部的預部署安全測試細節。一名測試者在模型協助下，構思生物武器的能力激增了 2.5 倍（「bio-uplift」）。Anthropic 因此做出罕見決定：暫停發布，直到防護措施足夠完善。</div>
+        <div class="tl-quote" style="--d-color:var(--red)">
+          <div class="tl-quote-text">"One particular person got an absolutely massive amount of uplift. It was like 2.5x… And because of that, we held back the launch until we could make sure that our safeguards were sufficiently in place."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="tl-item">
+      <div class="tl-dot" style="--d-color:var(--gold)"></div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-seg-num" style="--n-bg:oklch(77% 0.14 82 / 0.13); --n-color:var(--gold);">SEGMENT 04</span>
+          <span class="tl-type">爐邊對話</span>
+        </div>
+        <div class="tl-title">軟體奇點 — 知識工作者的 When, Not If</div>
+        <div class="tl-summary">最具震撼力的預測。Ben Mann 估計 2 年內有 50% 機率出現「軟體奇點」，AI 將具備超越人類的軟體工程能力。知識工作者的就業位移不是「會不會」，而是「何時」。政府必須現在就開始準備，而非等衝擊到來。</div>
+        <div class="tl-quote" style="--d-color:var(--gold)">
+          <div class="tl-quote-text">"I believe quite strongly that we will have superhuman AI capabilities and there will be a software only singularity very soon in the next two years probably with something like 50% chance."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="tl-item">
+      <div class="tl-dot" style="--d-color:var(--purple)"></div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-seg-num" style="--n-bg:oklch(66% 0.18 285 / 0.13); --n-color:var(--purple-light);">SEGMENT 05</span>
+          <span class="tl-type">爐邊對話 + 觀眾 Q&amp;A</span>
+        </div>
+        <div class="tl-title">地緣政治 — 民主陣營必須贏得 AI 競賽</div>
+        <div class="tl-summary">對談轉向地緣政治。Mann 明確表態：中國不能贏得 AI 競賽，台灣的晶片出口管制是防止威權政府取得 AI 能力的關鍵。他定義 Anthropic 的終極安全使命：防止人類滅絕等級的事件，確保超級 AI 不落入壞人之手。</div>
+        <div class="tl-quote" style="--d-color:var(--purple)">
+          <div class="tl-quote-text">"I think it's very very important that China does not win the race." — 並讚揚台灣出口管制防止威權政府突破的重要性</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6 -->
+    <div class="tl-item">
+      <div class="tl-dot" style="--d-color:var(--gold)"></div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-seg-num" style="--n-bg:oklch(77% 0.14 82 / 0.13); --n-color:var(--gold);">SEGMENT 06</span>
+          <span class="tl-type">開發者展示 Demo</span>
+        </div>
+        <div class="tl-title">Demo 一：高見龍 — 一人 + Claude = 資深工程師</div>
+        <div class="tl-summary">高見龍（五倍學院負責人、WebConf Taiwan 創辦人）分享他從懷疑 AI 取代程式設計師，到親身用 Claude Code 在業餘時間建構「ezBundle」的歷程。ezBundle 是組合包銷售與活動管理平台，功能涵蓋售票、電子書、實體配送、團購等。程式碼從 15 萬行成長至 30 萬行，全程只有他一人，利用下班及假日時間。</div>
+        <div class="tl-quote" style="--d-color:var(--gold)">
+          <div class="tl-quote-text">「一個人加上 Claude 就是高級工程師」</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S7 -->
+    <div class="tl-item">
+      <div class="tl-dot" style="--d-color:var(--red)"></div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-seg-num" style="--n-bg:oklch(59% 0.22 22 / 0.13); --n-color:var(--red-light);">SEGMENT 07</span>
+          <span class="tl-type">Panel 討論</span>
+        </div>
+        <div class="tl-title">AI 資安 Panel — 「一人加工具就是一支軍隊」</div>
+        <div class="tl-summary">Tur、Isabel Hou 副部長與學術代表進行專題討論。Tur 指出 AI 讓自主協調的大規模網路攻擊成為現實：在實際測試中，AI Agent 被指向約 30 個目標，自行完成了 80-90% 的攻擊工作。副部長強調台灣必須推行「security by design」，尤其優先保護電力、醫院、金融等關鍵基礎設施，並支援預算有限的 SME。</div>
+        <div class="tl-quote" style="--d-color:var(--red)">
+          <div class="tl-quote-text">"One person and a tool can be an army." — Tur, Anthropic 國安政策主管</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S8 -->
+    <div class="tl-item">
+      <div class="tl-dot" style="--d-color:var(--teal)"></div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-seg-num" style="--n-bg:oklch(71% 0.14 192 / 0.13); --n-color:var(--teal);">SEGMENT 08</span>
+          <span class="tl-type">開發者展示 Demo</span>
+        </div>
+        <div class="tl-title">Demo 二：黃亮勳 — 10 天打造 5 萬資料集 MCP 平台</div>
+        <div class="tl-summary">黃亮勳展示「Twinkle Hub」，一個整合超過 5 萬筆台灣政府開放資料集的 MCP 平台，涵蓋不動產、政府考試等多種在地應用場景。一人獨立開發，僅花 10 天。核心洞察：AI 提供通用能力，本地數據提供差異化護城河。</div>
+        <div class="tl-quote" style="--d-color:var(--teal)">
+          <div class="tl-quote-text">「我一個人花了 10 天我們把這個產品打出來」</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- S9 -->
+    <div class="tl-item">
+      <div class="tl-dot" style="--d-color:var(--text-dim)"></div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-seg-num" style="--n-bg:oklch(50% 0.03 248 / 0.15); --n-color:var(--text-sub);">SEGMENT 09</span>
+          <span class="tl-type">活動結語</span>
+        </div>
+        <div class="tl-title">頒獎典禮 — 從 15 位開發者中脫穎而出</div>
+        <div class="tl-summary">主持人邀請所有講者與兩位展示開發者回到台上。主持人說明兩位是從 Developer Day 活動中 15 位開發者競選出的代表，以特別禮物表彰他們的成就，活動圓滿閉幕。</div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ══════ TAB 3：重點學習 ══════ -->
+<section class="tab-panel" id="panel-learning">
+
+  <div class="eyebrow">可直接應用</div>
+  <h2 class="section-h">值得學習與實踐的重點</h2>
+  <p class="section-lead">從技術決策到職涯規劃，篩選出最值得記住並行動的知識點。</p>
+
+  <div class="filter-row">
+    <button class="filter-pill is-active" data-f="all">全部</button>
+    <button class="filter-pill" data-f="tech">🛠 技術</button>
+    <button class="filter-pill" data-f="career">💼 職涯 / 商業</button>
+    <button class="filter-pill" data-f="geo">🌏 戰略 / 地緣</button>
+  </div>
+
+  <div class="learn-grid">
+
+    <!-- Tech -->
+    <div class="learn-card" data-cat="tech">
+      <div class="learn-top">
+        <span class="cat-chip chip-tech">技術</span>
+        <span class="learn-priority">⭐ 核心必懂</span>
+      </div>
+      <div class="learn-title">MCP 優先於 Fine-tune：企業 AI 架構首選</div>
+      <div class="learn-body">對絕大多數企業場景，將現有工具透過 MCP 接到前沿模型，遠比 fine-tune 更靈活。新模型出現後技能立刻移植，敏感資料不離開企業系統，且不受特定廠商綁定。</div>
+      <div class="learn-tip">唯一例外：嚴格離線/氣隙環境（如潛艦），才考慮蒸餾小型本地模型。</div>
+    </div>
+
+    <div class="learn-card" data-cat="tech">
+      <div class="learn-top">
+        <span class="cat-chip chip-tech">技術</span>
+        <span class="learn-priority">⭐ 核心必懂</span>
+      </div>
+      <div class="learn-title">Agentic AI 的能力邊界與安全要求</div>
+      <div class="learn-body">現在的模型能跨系統執行多步驟任務，不只回答問題。這要求在部署前進行嚴格能力測試（如「生物提升」分析）。Agentic 的能力越強，前期防護越不可省略。</div>
+      <div class="learn-tip">實例：AI Agent 自主完成 80-90% 的網路攻擊任務。攻擊者也在用你的工具。</div>
+    </div>
+
+    <div class="learn-card" data-cat="tech">
+      <div class="learn-top">
+        <span class="cat-chip chip-tech">技術</span>
+        <span class="learn-priority">高度實用</span>
+      </div>
+      <div class="learn-title">在地數據 × MCP = 你的 AI 護城河</div>
+      <div class="learn-body">當 AI 工具普及，單純使用 AI 無差異化優勢。結合獨特的本地數據（行業資料庫、政府開放資料、社群內容）透過 MCP 接入，才能打造真正不可複製的競爭優勢。</div>
+      <div class="learn-tip">Twinkle Hub 案例：5 萬筆台灣開放資料 × MCP = 任何人無法快速複製的在地化平台</div>
+    </div>
+
+    <div class="learn-card" data-cat="tech">
+      <div class="learn-top">
+        <span class="cat-chip chip-tech">技術</span>
+        <span class="learn-priority">進階了解</span>
+      </div>
+      <div class="learn-title">Security by Design：AI 時代的資安基本功</div>
+      <div class="learn-body">AI 時代不能事後補防護，必須從設計第一天就將安全納入架構。尤其關鍵基礎設施（電力、醫療、金融）面對國家級 APT 威脅，安全架構是生死問題，不是成本問題。</div>
+      <div class="learn-tip">台灣 SME 特別注意：預算有限，但同樣是國家級攻擊的目標。</div>
+    </div>
+
+    <!-- Career -->
+    <div class="learn-card" data-cat="career">
+      <div class="learn-top">
+        <span class="cat-chip chip-career">職涯</span>
+        <span class="learn-priority">⭐ 現在就該做</span>
+      </div>
+      <div class="learn-title">成為「AI-Ready」工作者</div>
+      <div class="learn-body">知識工作者的位移是 when, not if。保持競爭力的唯一路徑，是讓 AI 成為你工作流程的核心，而非學習如何與它競爭。「AI 精通」已是新時代的基本技能，不再是加分項。</div>
+      <div class="learn-tip">行動：從今天開始把 Claude 納入至少一個日常工作流程，並持續加深使用深度。</div>
+    </div>
+
+    <div class="learn-card" data-cat="career">
+      <div class="learn-top">
+        <span class="cat-chip chip-career">職涯</span>
+        <span class="learn-priority">⭐ 認知升級</span>
+      </div>
+      <div class="learn-title">開發者生產力已被重新定義</div>
+      <div class="learn-body">「一個人加上 Claude 就是高級工程師」不是比喻。高見龍（30 萬行，業餘幾個月）與黃亮勳（10 天獨立完成平台）是商業上線的真實產品。原本需要 10 人的 MVP，現在 1-2 人就能打出。</div>
+      <div class="learn-tip">對創業者：重新估算你的 MVP 成本與時程，可能比你想的低 5-10 倍。</div>
+    </div>
+
+    <div class="learn-card" data-cat="career">
+      <div class="learn-top">
+        <span class="cat-chip chip-career">職涯</span>
+        <span class="learn-priority">長期趨勢</span>
+      </div>
+      <div class="learn-title">衝擊順序：知識工作先行，體力勞動隨後</div>
+      <div class="learn-body">Ben Mann 的預測：AI 對就業衝擊先從軟體工程師、分析師、設計師等知識工作開始；待機器人硬體成熟後擴展至體力勞動。目前經濟數據未見失業率上升，但衝擊被認為必然到來。</div>
+      <div class="learn-tip">「安全」的體力工作，未來也未必安全。現在就規劃長期轉型路徑。</div>
+    </div>
+
+    <!-- Geo -->
+    <div class="learn-card" data-cat="geo">
+      <div class="learn-top">
+        <span class="cat-chip chip-geo">戰略</span>
+        <span class="learn-priority">宏觀必知</span>
+      </div>
+      <div class="learn-title">台灣的角色：全球 AI 的硬體骨幹</div>
+      <div class="learn-body">台灣生產全球 90% 以上的 AI 伺服器與關鍵半導體。Anthropic、OpenAI、Google 的模型訓練都依賴此供應鏈。這不只是商業關係，更是地緣政治的核心槓桿。失去台灣，全球 AI 發展將陷入危機。</div>
+      <div class="learn-tip">Ben Mann 明言：沒有台灣的硬體，Claude 就不會存在。</div>
+    </div>
+
+    <div class="learn-card" data-cat="geo">
+      <div class="learn-top">
+        <span class="cat-chip chip-geo">戰略</span>
+        <span class="learn-priority">資安必知</span>
+      </div>
+      <div class="learn-title">AI 重塑網路戰爭的攻防格局</div>
+      <div class="learn-body">AI 讓攻擊者能自主協調、快速迭代、大規模發動攻擊；防守方同樣能用 AI 以少對多。台灣面對國家級網路威脅，必須優先保護電網、醫院、金融機構，並支援資源有限的 SME。</div>
+      <div class="learn-tip">攻擊案例：AI Agent 被指向 ~30 個目標，自行完成 80-90% 攻擊工作。</div>
+    </div>
+
+    <div class="learn-card" data-cat="geo">
+      <div class="learn-top">
+        <span class="cat-chip chip-geo">戰略</span>
+        <span class="learn-priority">政策觀察</span>
+      </div>
+      <div class="learn-title">晶片出口管制是民主陣營的 AI 護盾</div>
+      <div class="learn-body">台灣對先進晶片的出口管制，被 Ben Mann 讚揚為防止威權政府推進 AI 能力的關鍵機制。這不只是貿易政策，而是民主陣營在 AI 競賽中保持領先的核心工具。Anthropic 的終極使命：防止人類滅絕等級的事件。</div>
+      <div class="learn-tip">AI 競賽的輸贏，直接影響未來數十年人類的自由與人權格局。</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ══════ TAB 4：金句精選 ══════ -->
+<section class="tab-panel" id="panel-quotes">
+
+  <div class="eyebrow">值得背下來</div>
+  <h2 class="section-h">五句改變你認知的話</h2>
+  <p class="section-lead">這些不只是漂亮的說法——每一句都是對未來的明確預測或嚴肅警告，值得反覆咀嚼。</p>
+
+  <div class="quotes-list">
+
+    <!-- Q1 -->
+    <div class="quote-card">
+      <span class="q-lang-badge pill-teal">英文 · 軟體奇點</span>
+      <div class="q-text">"I believe quite strongly that we will have superhuman AI capabilities and there will be a software only singularity very soon — in the next two years — probably with something like 50% chance."</div>
+      <div class="q-translation">我強烈相信，我們將在兩年內以大約 50% 的機率迎來「軟體奇點」，屆時 AI 將具備超越人類的軟體工程能力。</div>
+      <div class="q-footer">
+        <div class="q-speaker-row">
+          <div class="q-avatar" style="background:oklch(59% 0.22 22)">BM</div>
+          <div>
+            <div class="q-name">Ben Mann</div>
+            <div class="q-role">Anthropic 共同創辦人</div>
+          </div>
+        </div>
+        <span class="q-tag">就業預測 · 2 年時程</span>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quote-card q-teal">
+      <span class="q-lang-badge pill-teal">英文 · 網路資安</span>
+      <div class="q-text">"One person and a tool can be an army."</div>
+      <div class="q-translation">一個人加上一個工具，就是一支軍隊。</div>
+      <div class="q-footer">
+        <div class="q-speaker-row">
+          <div class="q-avatar" style="background:oklch(71% 0.14 192)">Tur</div>
+          <div>
+            <div class="q-name">Tur</div>
+            <div class="q-role">Anthropic 國安政策主管</div>
+          </div>
+        </div>
+        <span class="q-tag">AI 資安 · 攻擊者不對稱優勢</span>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quote-card q-gold">
+      <span class="q-lang-badge pill-gold">中文 · 開發者生產力</span>
+      <div class="q-text">「一個人加上 Claude 就是高級工程師」</div>
+      <div class="q-translation">One person plus Claude equals a senior engineer — proved by building a 300,000-line ticketing system alone in a few months of spare time.</div>
+      <div class="q-footer">
+        <div class="q-speaker-row">
+          <div class="q-avatar" style="background:oklch(77% 0.14 82)">高</div>
+          <div>
+            <div class="q-name">高見龍</div>
+            <div class="q-role">五倍學院負責人 · ezBundle 作者</div>
+          </div>
+        </div>
+        <span class="q-tag">開發者賦能 · 生產力革命</span>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quote-card q-purple">
+      <span class="q-lang-badge pill-red">英文 · AI 安全</span>
+      <div class="q-text">"One particular person got an absolutely massive amount of uplift. It was like 2.5x… And because of that, we held back the launch until we could make sure that our safeguards were sufficiently in place."</div>
+      <div class="q-translation">有一位測試者在模型的協助下，構思生物武器的能力提升了約 2.5 倍。因此，我們延後了模型的發布，直到確認防護措施足夠完善。</div>
+      <div class="q-footer">
+        <div class="q-speaker-row">
+          <div class="q-avatar" style="background:oklch(59% 0.22 22)">BM</div>
+          <div>
+            <div class="q-name">Ben Mann</div>
+            <div class="q-role">Anthropic 共同創辦人</div>
+          </div>
+        </div>
+        <span class="q-tag">AI 安全 · 生物威脅 · 延後發布</span>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quote-card q-teal">
+      <span class="q-lang-badge pill-gold">中文 · MCP 平台</span>
+      <div class="q-text">「我一個人花了 10 天我們把這個產品打出來」</div>
+      <div class="q-translation">I alone spent 10 days to build this product out — an MCP platform integrating 50,000 Taiwanese government open datasets, now enabling anyone to build localized applications instantly.</div>
+      <div class="q-footer">
+        <div class="q-speaker-row">
+          <div class="q-avatar" style="background:oklch(73% 0.17 155)">黃</div>
+          <div>
+            <div class="q-name">黃亮勳</div>
+            <div class="q-role">Twinkle AI 創辦人</div>
+          </div>
+        </div>
+        <span class="q-tag">MCP · 在地化數據 · 獨立開發</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Study guide -->
+  <div class="study-box">
+    <div class="eyebrow">學習建議</div>
+    <h3 style="font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; color:var(--text);">如何從這場演講中最大化收穫</h3>
+    <div class="study-grid">
+      <div class="study-item">
+        <div class="study-label" style="color:var(--teal);">給技術人</div>
+        <div class="study-text">動手建一個 MCP 工具，接到你最常用的系統。感受「換模型不用重寫」的靈活性，才算真正理解 MCP 的價值。</div>
+      </div>
+      <div class="study-item">
+        <div class="study-label" style="color:var(--gold);">給創業者</div>
+        <div class="study-text">想想你有哪些獨特的本地數據或社群資源。這才是 AI 時代真正的護城河，不是技術本身。10 天 MVP 是現在的標準。</div>
+      </div>
+      <div class="study-item">
+        <div class="study-label" style="color:var(--purple-light);">給資安從業者</div>
+        <div class="study-text">「一人加工具等於一支軍隊」——重新評估你的威脅模型。傳統人力分析已不夠，需要同樣用 AI 強化防禦能力。</div>
+      </div>
+      <div class="study-item">
+        <div class="study-label" style="color:var(--red-light);">給所有人</div>
+        <div class="study-text">「When, not if」——現在就思考你的工作有多少可以被 AI 取代。不是恐懼，而是主動規劃。早規劃，早受益。</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<script>
+// ─── Tab switching ───
+const tabBtns   = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.tab;
+    tabBtns.forEach(b => b.classList.remove('is-active'));
+    tabPanels.forEach(p => p.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    document.getElementById('panel-' + id).classList.add('is-active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// ─── Counter animation ───
+function runCounter(el) {
+  const target   = parseInt(el.dataset.to, 10);
+  const duration = 1100;
+  const start    = performance.now();
+  function tick(now) {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 4);
+    el.textContent = Math.round(ease * target);
+    if (t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// ─── Donut animation ───
+function runDonut() {
+  const arc    = document.getElementById('donut-arc');
+  if (!arc) return;
+  const r      = 62;
+  const circ   = 2 * Math.PI * r;  // ≈ 389.56
+  const filled = circ * 0.90;
+  arc.style.strokeDasharray = `${filled} ${circ - filled}`;
+}
+
+// ─── Trigger on intersection ───
+const statsEl = document.getElementById('stats-target');
+if (statsEl) {
+  let triggered = false;
+  const obs = new IntersectionObserver(entries => {
+    if (!triggered && entries[0].isIntersecting) {
+      triggered = true;
+      document.querySelectorAll('.counter').forEach(runCounter);
+      runDonut();
+    }
+  }, { threshold: 0.25 });
+  obs.observe(statsEl);
+
+  // Fallback: already visible on load
+  setTimeout(() => {
+    if (!triggered) {
+      const rect = statsEl.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        triggered = true;
+        document.querySelectorAll('.counter').forEach(runCounter);
+        runDonut();
+      }
+    }
+  }, 300);
+}
+
+// ─── Learning filter ───
+const filterPills = document.querySelectorAll('.filter-pill');
+const learnCards  = document.querySelectorAll('.learn-card[data-cat]');
+
+filterPills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    const f = pill.dataset.f;
+    filterPills.forEach(p => p.classList.remove('is-active'));
+    pill.classList.add('is-active');
+    learnCards.forEach(card => {
+      const show = f === 'all' || card.dataset.cat === f;
+      card.classList.toggle('is-hidden', !show);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
